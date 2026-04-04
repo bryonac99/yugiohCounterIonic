@@ -4,7 +4,20 @@
   }
 
 .footer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.left-footer {
   position: fixed;
+  left: 0;
   bottom: 0;
+  margin-left: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+.right-footer {
+  position: fixed;
   right: 0;
+  bottom: 0;
+  margin: 0.1rem;
 }

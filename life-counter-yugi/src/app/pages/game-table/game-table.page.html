@@ -1,24 +1,32 @@
-
 <ion-header [translucent]="true">
   <app-header-toolbar [title]="'gameTable'"></app-header-toolbar>
 </ion-header>
 
 <ion-content mode="md" [fullscreen]="true">
+  <div style="transform: rotate(180deg); display:flex; justify-content:left; margin-top:8px;">
+    <app-timer></app-timer>
+  </div>
   <div style="height: 50%;">
-    <div style="margin-top:10%">
-      <app-play-buttons 
-        [defaultScore]="defaultScore">
+    <div>
+      <app-play-buttons [defaultScore]="defaultScore">
       </app-play-buttons>
     </div>
   </div>
-  <div style="margin-top:-13%">
+  
+  <div style="margin-top:-20%" >  
     <app-play-buttons [defaultScore]="defaultScore" [rotate]="rotate">
     </app-play-buttons>
   </div>
 
   <div class="footer">
-    <ion-button size="large" shape="round" (click)="resetScore()">
+    <div class="left-footer">
+        <app-timer></app-timer>
+    </div>
+  
+    <div class="right-footer">
+      <ion-button size="large" shape="round" (click)="resetScore()">
       <ion-icon name="refresh-outline"></ion-icon>
-    </ion-button>
-  </div>
+      </ion-button>
+    </div>
+    </div>
 </ion-content>

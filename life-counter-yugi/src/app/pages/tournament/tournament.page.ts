@@ -54,8 +54,20 @@ export class TournamentPage implements OnDestroy {
     this.tournamentService.addMatch();
   }
 
-  updateResult(matchId: number, result: MatchResult | null): void {
-    this.tournamentService.setMatchResult(matchId, result);
+  updateResult(matchId: number, event: Event): void {
+    const result = (event as CustomEvent<{ value: unknown }>).detail?.value;
+
+    if (result === null || this.isMatchResult(result)) {
+      this.tournamentService.setMatchResult(matchId, result);
+    }
+  }
+
+  private isMatchResult(value: unknown): value is MatchResult {
+    return value === '2-1'
+      || value === '2-0'
+      || value === '0-2'
+      || value === '1-2'
+      || value === '1-1';
   }
 
   ngOnDestroy(): void {

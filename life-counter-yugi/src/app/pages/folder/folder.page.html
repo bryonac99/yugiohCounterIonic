@@ -1,23 +1,68 @@
-
 <ion-header [translucent]="true">
   <app-header-toolbar [title]="folder"></app-header-toolbar>
 </ion-header>
 
-<ion-content>
-
-  <div *ngIf="folder === 'home'">
-      <div class="btnContainer">
-        <ion-item lines="none">
-          <ion-title style="font-size: 1.7em;">Life Counter</ion-title>
-        </ion-item>
-        <ion-button (click)="startNewMatch()" style="width:150px;height: 80px;margin-top:10%" color="secondary">New match</ion-button>   
+<ion-content class="home-content">
+  <main class="home-container">
+    <section *ngIf="folder === 'home'" class="home-hero">
+      <div class="hero-icon">
+        <ion-icon name="trophy-outline"></ion-icon>
       </div>
-  </div>
+      <p class="hero-kicker">YOUR DUEL COMPANION</p>
+      <h1>Yu-Gi-Oh! Life Counter</h1>
+      <p class="hero-description">
+        Keep every duel under control. Track Life Points, manage the match timer
+        and use handy tools for a smoother game.
+      </p>
+      <ion-button class="start-button" size="large" shape="round" (click)="startNewMatch()">
+        <ion-icon slot="start" name="play"></ion-icon>
+        New match
+      </ion-button>
+    </section>
 
-  
-  <div *ngIf="folder === 'info'">
-      <ion-item style="margin-top:10px">
-        <p>Version 1.0.0 card game life counter</p>
-      </ion-item>
-</div>
+    <section *ngIf="folder === 'home'" class="feature-grid" aria-label="Life Counter features">
+      <ion-card class="feature-card">
+        <ion-card-content>
+          <div class="feature-icon">
+            <ion-icon name="people-outline"></ion-icon>
+          </div>
+          <h2>1 or 2 players</h2>
+          <p>Play face to face or manage both Life Point counters from one side.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="feature-card">
+        <ion-card-content>
+          <div class="feature-icon">
+            <ion-icon name="timer-outline"></ion-icon>
+          </div>
+          <h2>Custom duel timer</h2>
+          <p>Start with 50 minutes or set the duration that suits your match.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="feature-card">
+        <ion-card-content>
+          <div class="feature-icon">
+            <ion-icon name="dice-outline"></ion-icon>
+          </div>
+          <h2>Extra game tools</h2>
+          <p>Use the built-in coin flip and dice roll whenever you need them.</p>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <section *ngIf="folder === 'info'" class="info-panel">
+      <div class="feature-icon">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </div>
+      <h1>About Life Counter</h1>
+      <p>A simple companion for tracking Yu-Gi-Oh! duels.</p>
+      <p class="version-label">Version 1.0.0</p>
+    </section>
+
+    <p *ngIf="folder === 'home'" class="home-caption">
+      Ready when you are. Start a match and let the duel begin.
+    </p>
+  </main>
 </ion-content>

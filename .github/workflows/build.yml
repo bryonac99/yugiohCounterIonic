@@ -1,0 +1,38 @@
+name: Ionic Angular build
+
+on:
+  pull_request:
+    branches:
+      - dev
+    paths:
+      - 'life-counter-yugi/**'
+      - '.github/workflows/build.yml'
+  push:
+    branches:
+      - dev
+    paths:
+      - 'life-counter-yugi/**'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    name: Angular production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: npm
+          cache-dependency-path: life-counter-yugi/package-lock.json
+
+      - name: Install dependencies
+        working-directory: life-counter-yugi
+        run: npm ci
+
+      - name: Build Angular application
+        working-directory: life-counter-yugi
+        run: npm run build

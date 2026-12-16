@@ -67,6 +67,21 @@ export class TimerService {
     });
   }
 
+  setDurationMinutes(minutes: number): boolean {
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 120) {
+      return false;
+    }
+
+    this.clearInterval();
+    const durationSeconds = minutes * 60;
+    this.stateSubject.next({
+      durationSeconds,
+      remainingSeconds: durationSeconds,
+      isRunning: false,
+    });
+    return true;
+  }
+
   private clearInterval(): void {
     if (this.intervalId !== undefined) {
       clearInterval(this.intervalId);

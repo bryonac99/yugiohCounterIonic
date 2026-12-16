@@ -1,5 +1,6 @@
 import { DarkServiceService } from './services/dark-service.service';
 import { Component } from '@angular/core';
+
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -8,12 +9,13 @@ import { Component } from '@angular/core';
 export class AppComponent {
   public appPages = [
     { title: 'Home', url: '/folder/home', icon: 'home' },
+    { title: 'Tournament', url: '/tournament', icon: 'trophy' },
     { title: 'Info', url: '/folder/info', icon: 'information' }
   ];
+
   constructor(private darkService: DarkServiceService) {}
 
-  changeTheme() {
+  changeTheme(): void {
     this.darkService.changeTheme();
   }
-
 }

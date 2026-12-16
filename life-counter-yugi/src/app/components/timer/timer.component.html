@@ -1,25 +1,25 @@
-<ion-card class="ion-no-margin" color="primary">
-  <ion-card-content style="padding: 2px;">
-    <div class="timer-container" style="display:flex; flex-direction:column; align-items:center;">
-      <div class="button-row" style="display:flex;align-items:center; justify-content:center;">
-        <ion-button size="small" style="height: 25px;" fill="solid" color="primary" (click)="startTimer()" [disabled]="isRunning">
-          <ion-icon slot="icon-only" name="play" style="font-size: 1.5em;"></ion-icon>
+<ion-card class="timer-card" color="primary">
+  <ion-card-content>
+    <div class="timer-container">
+      <div class="button-row">
+        <ion-button size="small" fill="clear" color="light" (click)="startTimer()" [disabled]="isRunning" aria-label="Start timer">
+          <ion-icon slot="icon-only" name="play"></ion-icon>
         </ion-button>
 
-        <ion-button size="small" style="height: 25px;" fill="solid" color="warning" (click)="pauseTimer()" [disabled]="!isRunning">
-          <ion-icon slot="icon-only" name="pause" style="font-size: 1.5em;"></ion-icon>
+        <ion-button size="small" fill="clear" color="light" (click)="pauseTimer()" [disabled]="!isRunning" aria-label="Pause timer">
+          <ion-icon slot="icon-only" name="pause"></ion-icon>
         </ion-button>
 
-        <ion-button size="small" style="height: 25px;" fill="solid" color="danger" (click)="resetTimer()">
-          <ion-icon slot="icon-only" name="refresh" style="font-size: 1.5em;"></ion-icon>
+        <ion-button size="small" fill="clear" color="light" (click)="resetTimer()" aria-label="Reset timer">
+          <ion-icon slot="icon-only" name="refresh"></ion-icon>
         </ion-button>
 
-        <ion-button size="small" style="height: 25px;" fill="solid" color="secondary" (click)="openSettings()">
-          <ion-icon slot="icon-only" name="settings" style="font-size: 1.5em;"></ion-icon>
+        <ion-button size="small" fill="clear" color="light" (click)="openSettings()" aria-label="Timer settings">
+          <ion-icon slot="icon-only" name="settings"></ion-icon>
         </ion-button>
       </div>
 
-      <div class="timer-display" style="text-align:center; width:100%; font-size:1.2rem;">
+      <div class="timer-display">
         {{ minutes }}:{{ seconds | number:'2.0-0' }}
       </div>
     </div>

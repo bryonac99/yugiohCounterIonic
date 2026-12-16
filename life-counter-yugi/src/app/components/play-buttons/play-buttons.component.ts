@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { GameSessionService, PlayerId } from '../../services/game-session.service';
 
 @Component({
@@ -6,16 +6,22 @@ import { GameSessionService, PlayerId } from '../../services/game-session.servic
   templateUrl: './play-buttons.component.html',
   styleUrls: ['./play-buttons.component.scss'],
 })
-export class PlayButtonsComponent implements OnInit, OnChanges {
+export class PlayButtonsComponent implements OnInit, OnChanges, OnDestroy {
   result = '8000';
   scoreVisible = true;
   operation = '';
-  isFlipping = false;
   coin = '';
   coinOpened = false;
   coinOpened1 = false;
   diceOpened = false;
   diceOpened1 = false;
+  isCoinAnimating = false;
+  isDiceAnimating = false;
+  diceValue = 1;
+
+  private coinAnimationTimeout?: ReturnType<typeof setTimeout>;
+  private diceAnimationInterval?: ReturnType<typeof setInterval>;
+  private diceAnimationTimeout?: ReturnType<typeof setTimeout>;
 
   @Input() defaultScore = false;
   @Input() playerId: PlayerId = 1;
@@ -71,31 +77,21 @@ export class PlayButtonsComponent implements OnInit, OnChanges {
     this.gameSessionService.setLifePoints(this.playerId, this.result);
   }
 
-  flipCoin(): void {
-    this.isFlipping = true;
-    setTimeout(() => {
-      this.isFlipping = false;
-      this.showResult();
-    }, 1000);
-  }
-
-  showResult(): void {
-    const randomNumber = Math.random();
-    this.result = randomNumber < 0.5 ? 'Testa' : 'Croce';
-  }
-
   coinToss(rotate: boolean): void {
-    const buttonId = rotate ? 'coin1' : 'coin';
-    this.coinOpened = buttonId === 'coin';
-    this.coinOpened1 = buttonId === 'coin1';
-    const coinButton = document.getElementById(buttonId);
-
-    if (coinButton) {
-      coinButton.classList.add('rotate-animation');
-      setTimeout(() => coinButton.classList.remove('rotate-animation'), 1000);
+    if (this.isCoinAnimating) {
+      return;
     }
 
-    this.coin = this.getRandomInt(2) === 0 ? 'heads' : 'tails';
+    this.coinOpened = !rotate;
+    this.coinOpened1 = rotate;
+    this.coin = '';
+    this.isCoinAnimating = true;
+
+    this.coinAnimationTimeout = setTimeout(() => {
+      this.coin = this.getRandomInt(2) === 0 ? 'HEADS' : 'TAILS';
+      this.isCoinAnimating = false;
+      this.coinAnimationTimeout = undefined;
+    }, 1200);
   }
 
   getRandomInt(max: number): number {
@@ -119,26 +115,40 @@ export class PlayButtonsComponent implements OnInit, OnChanges {
   }
 
   diceRoll(rotate: boolean): void {
-    const buttonId = rotate ? 'dice1' : 'dice';
-    this.diceOpened = buttonId === 'dice';
-    this.diceOpened1 = buttonId === 'dice1';
-    const numbers = [1, 2, 3, 4, 5, 6];
-    const animationDuration = 30;
-    const animationIterations = 5;
-    const diceResult = document.getElementById(buttonId);
+    if (this.isDiceAnimating) {
+      return;
+    }
 
-    if (diceResult) {
-      for (let i = 0; i < animationIterations * numbers.length; i++) {
-        setTimeout(() => {
-          const randomNumberIndex = Math.floor(Math.random() * numbers.length);
-          diceResult.innerText = numbers[randomNumberIndex].toString();
-        }, i * animationDuration);
+    this.diceOpened = !rotate;
+    this.diceOpened1 = rotate;
+    this.isDiceAnimating = true;
+    this.diceValue = this.getRandomInt(6) + 1;
+
+    this.diceAnimationInterval = setInterval(() => {
+      this.diceValue = this.getRandomInt(6) + 1;
+    }, 75);
+
+    this.diceAnimationTimeout = setTimeout(() => {
+      if (this.diceAnimationInterval !== undefined) {
+        clearInterval(this.diceAnimationInterval);
+        this.diceAnimationInterval = undefined;
       }
 
-      setTimeout(() => {
-        const randomIndex = Math.floor(Math.random() * numbers.length);
-        diceResult.innerText = numbers[randomIndex].toString();
-      }, animationIterations * numbers.length * animationDuration);
+      this.diceValue = this.getRandomInt(6) + 1;
+      this.isDiceAnimating = false;
+      this.diceAnimationTimeout = undefined;
+    }, 1050);
+  }
+
+  ngOnDestroy(): void {
+    if (this.coinAnimationTimeout !== undefined) {
+      clearTimeout(this.coinAnimationTimeout);
+    }
+    if (this.diceAnimationInterval !== undefined) {
+      clearInterval(this.diceAnimationInterval);
+    }
+    if (this.diceAnimationTimeout !== undefined) {
+      clearTimeout(this.diceAnimationTimeout);
     }
   }
 }

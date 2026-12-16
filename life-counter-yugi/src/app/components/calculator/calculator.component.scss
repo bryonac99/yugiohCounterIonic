@@ -1,17 +1,63 @@
-.calculator {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.calculator,
+.calculator-reverse {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .calculator-reverse {
-  display: flex;
-  align-items: center;
   flex-direction: column-reverse;
 }
 
+.buttons,
 .buttons-reverse {
   display: flex;
+  width: min(100%, 360px);
   flex-direction: column;
+  padding: 2px 6px;
+}
+
+.buttons-reverse {
   transform: rotate(180deg);
+}
+
+.buttons ion-row,
+.buttons-reverse ion-row {
+  justify-content: center;
+}
+
+.buttons ion-col,
+.buttons-reverse ion-col {
+  display: flex;
+  padding: 4px;
+}
+
+.buttons ion-button,
+.buttons-reverse ion-button {
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  margin: 0;
+  --min-height: 50px;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+  --border-radius: 14px;
+  font-size: 1.08rem;
+  font-weight: 650;
+}
+
+@media (min-width: 700px) {
+  .buttons,
+  .buttons-reverse {
+    width: min(100%, 390px);
+  }
+
+  .buttons ion-button,
+  .buttons-reverse ion-button {
+    height: 52px;
+    min-height: 52px;
+    --min-height: 52px;
+  }
 }

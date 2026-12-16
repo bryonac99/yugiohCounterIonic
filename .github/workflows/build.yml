@@ -31,7 +31,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: life-counter-yugi
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       - name: Build Angular application
         working-directory: life-counter-yugi

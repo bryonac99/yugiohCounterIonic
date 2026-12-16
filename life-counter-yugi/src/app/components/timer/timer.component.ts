@@ -1,4 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { TimerService } from '../../services/timer.service';
 
 @Component({
   selector: 'app-timer',
@@ -6,58 +8,36 @@ import { Component, OnDestroy } from '@angular/core';
   styleUrls: ['./timer.component.scss'],
 })
 export class TimerComponent implements OnDestroy {
-  minutes = 5;
+  minutes = 50;
   seconds = 0;
   isRunning = false;
-  private intervalId: any;
-  private remainingSeconds = 300;
+  private readonly timerSubscription: Subscription;
 
-  constructor() {
-    this.updateDisplay();
-  }
-
-  private updateDisplay(): void {
-    this.minutes = Math.floor(this.remainingSeconds / 60);
-    this.seconds = this.remainingSeconds % 60;
+  constructor(private readonly timerService: TimerService) {
+    this.timerSubscription = this.timerService.state$.subscribe((state) => {
+      this.minutes = Math.floor(state.remainingSeconds / 60);
+      this.seconds = state.remainingSeconds % 60;
+      this.isRunning = state.isRunning;
+    });
   }
 
   startTimer(): void {
-    if (this.isRunning) {
-      return;
-    }
-
-    this.isRunning = true;
-    this.intervalId = setInterval(() => {
-      if (this.remainingSeconds > 0) {
-        this.remainingSeconds--;
-        this.updateDisplay();
-      } else {
-        this.pauseTimer();
-      }
-    }, 1000);
+    this.timerService.start();
   }
 
   pauseTimer(): void {
-    if (!this.isRunning) {
-      return;
-    }
-
-    this.isRunning = false;
-    clearInterval(this.intervalId);
+    this.timerService.pause();
   }
 
   resetTimer(): void {
-    this.pauseTimer();
-    this.remainingSeconds = 300;
-    this.updateDisplay();
+    this.timerService.reset();
   }
 
   openSettings(): void {
-    console.log('Apri impostazioni timer');
-    // qui puoi aggiungere la logica per aprire la pagina delle impostazioni
+    console.log('Timer settings will be available soon.');
   }
 
   ngOnDestroy(): void {
-    this.pauseTimer();
+    this.timerSubscription.unsubscribe();
   }
 }

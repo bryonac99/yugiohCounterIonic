@@ -2,31 +2,74 @@
   <app-header-toolbar [title]="'gameTable'"></app-header-toolbar>
 </ion-header>
 
-<ion-content mode="md" [fullscreen]="true">
-  <div style="transform: rotate(180deg); display:flex; justify-content:left; margin-top:8px;">
-    <app-timer></app-timer>
-  </div>
-  <div style="height: 50%;">
-    <div>
-      <app-play-buttons [defaultScore]="defaultScore">
-      </app-play-buttons>
+<ion-content class="game-content" mode="md" [fullscreen]="true">
+  <main class="game-board">
+    <div class="mode-control">
+      <span>1 player</span>
+      <ion-toggle
+        aria-label="Player mode"
+        [checked]="isTwoPlayerMode"
+        (ionChange)="setPlayerMode($event.detail.checked)">
+      </ion-toggle>
+      <span>2 players</span>
     </div>
-  </div>
-  
-  <div style="margin-top:-20%" >  
-    <app-play-buttons [defaultScore]="defaultScore" [rotate]="rotate">
-    </app-play-buttons>
-  </div>
 
-  <div class="footer">
-    <div class="left-footer">
+    <ng-container *ngIf="isTwoPlayerMode; else singlePlayerBoard">
+      <section class="player-zone opponent-zone">
+        <div class="player-label">PLAYER 2</div>
+        <div class="opponent-timer">
+          <app-timer></app-timer>
+        </div>
+        <app-play-buttons
+          [playerId]="2"
+          [defaultScore]="defaultScore"
+          [rotate]="true">
+        </app-play-buttons>
+      </section>
+
+      <div class="board-divider"></div>
+
+      <section class="player-zone local-zone">
+        <div class="player-label">PLAYER 1</div>
+        <app-play-buttons
+          [playerId]="1"
+          [defaultScore]="defaultScore">
+        </app-play-buttons>
         <app-timer></app-timer>
-    </div>
-  
-    <div class="right-footer">
-      <ion-button size="large" shape="round" (click)="resetScore()">
-      <ion-icon name="refresh-outline"></ion-icon>
+      </section>
+    </ng-container>
+
+    <ng-template #singlePlayerBoard>
+      <section class="single-player-board">
+        <div class="single-player-section">
+          <div class="player-label">PLAYER 1</div>
+          <app-play-buttons
+            [playerId]="1"
+            [defaultScore]="defaultScore">
+          </app-play-buttons>
+        </div>
+
+        <div class="board-divider"></div>
+
+        <div class="single-player-section">
+          <div class="player-label">PLAYER 2</div>
+          <app-play-buttons
+            [playerId]="2"
+            [defaultScore]="defaultScore">
+          </app-play-buttons>
+        </div>
+      </section>
+
+      <div class="single-player-timer">
+        <app-timer></app-timer>
+      </div>
+    </ng-template>
+
+    <div class="game-actions">
+      <ion-button color="medium" fill="outline" shape="round" (click)="resetScore()">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Reset life points
       </ion-button>
     </div>
-    </div>
+  </main>
 </ion-content>

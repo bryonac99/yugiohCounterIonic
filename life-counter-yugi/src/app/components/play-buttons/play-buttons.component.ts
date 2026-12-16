@@ -1,138 +1,131 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChange, OnChanges, SimpleChanges, ChangeDetectorRef } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { GameSessionService, PlayerId } from '../../services/game-session.service';
 
 @Component({
   selector: 'app-play-buttons',
   templateUrl: './play-buttons.component.html',
   styleUrls: ['./play-buttons.component.scss'],
 })
-export class PlayButtonsComponent  implements OnInit {
+export class PlayButtonsComponent implements OnInit, OnChanges {
+  result = '8000';
+  scoreVisible = true;
+  operation = '';
+  isFlipping = false;
+  coin = '';
+  coinOpened = false;
+  coinOpened1 = false;
+  diceOpened = false;
+  diceOpened1 = false;
 
-  private _defaultScore: boolean = false;
+  @Input() defaultScore = false;
+  @Input() playerId: PlayerId = 1;
+  @Input() rotate = false;
+  @Input() calculatorOpened = false;
 
-  result: string = '8000';
-  scoreVisible: boolean = true;
-  operation: string = '';
-  isFlipping: boolean = false;
-  coin: string = '';
-  coinOpened: boolean = false;
-  coinOpened1: boolean = false;
-  diceOpened: boolean = false;
-  diceOpened1: boolean = false;
+  constructor(private readonly gameSessionService: GameSessionService) {}
 
-  @Input()
-  public get defaultScore() {
-    return this._defaultScore
+  ngOnInit(): void {
+    this.result = this.gameSessionService.getLifePoints(this.playerId);
   }
 
-  public set defaultScore(value: boolean) {
-    this._defaultScore = value;
-    this.resetScore();
+  ngOnChanges(changes: SimpleChanges): void {
+    const scoreReset = changes['defaultScore'];
+    if (scoreReset && !scoreReset.firstChange) {
+      this.resetScore();
+    }
   }
 
-  @Input()
-  rotate: boolean = false;
-  @Input()
-  calculatorOpened: boolean = false;
-
-  constructor(private cdr: ChangeDetectorRef) { }
-
-  ngOnInit() {}
-
-  minusClick() {
+  minusClick(): void {
     this.calculatorOpened = true;
     this.scoreVisible = false;
     this.operation = 'minus';
   }
 
-  plusClick() {
+  plusClick(): void {
     this.calculatorOpened = true;
     this.scoreVisible = false;
     this.operation = 'plus';
   }
-  
-  calculatorClosed(event:any) {
+
+  calculatorClosed(): void {
     this.calculatorOpened = false;
     this.scoreVisible = true;
   }
 
-  halfPoints() {
-    let result = Number(this.result);
-    result = result / 2;
-    this.result = result.toString();
+  halfPoints(): void {
+    this.result = (Number(this.result) / 2).toString();
+    this.saveLifePoints();
   }
 
-  resetScore() {
+  resetScore(): void {
     this.result = '8000';
+    this.saveLifePoints();
   }
 
-  resultChanged(event:string) {
-    this.result = event;
+  resultChanged(value: string): void {
+    this.result = value;
+    this.saveLifePoints();
   }
 
-  
-  flipCoin() {
+  private saveLifePoints(): void {
+    this.gameSessionService.setLifePoints(this.playerId, this.result);
+  }
+
+  flipCoin(): void {
     this.isFlipping = true;
     setTimeout(() => {
       this.isFlipping = false;
       this.showResult();
-    }, 1000); // Tempo dell'animazione (1s)
+    }, 1000);
   }
 
-  showResult() {
-    const randomNumber = Math.random(); // Genera un numero casuale tra 0 e 1
+  showResult(): void {
+    const randomNumber = Math.random();
     this.result = randomNumber < 0.5 ? 'Testa' : 'Croce';
   }
 
-  coinToss(rotate: boolean) {
-    let btn = rotate ? 'coin1' : 'coin';
-    this.coinOpened = btn === 'coin' ? true : false;
-    this.coinOpened1 = btn === 'coin1' ? true : false;
-    let coin = document.getElementById(btn);
-      if (coin) {
-        const button = coin as HTMLElement;
-        button.classList.add('rotate-animation');
-      
-        setTimeout(() => {
-          button.classList.remove('rotate-animation');
-        }, 1000);
-      ;
+  coinToss(rotate: boolean): void {
+    const buttonId = rotate ? 'coin1' : 'coin';
+    this.coinOpened = buttonId === 'coin';
+    this.coinOpened1 = buttonId === 'coin1';
+    const coinButton = document.getElementById(buttonId);
+
+    if (coinButton) {
+      coinButton.classList.add('rotate-animation');
+      setTimeout(() => coinButton.classList.remove('rotate-animation'), 1000);
     }
-    let random = this.getRandomInt(2);
-    this.coin = random === 0 ? 'heads' : 'tails'
+
+    this.coin = this.getRandomInt(2) === 0 ? 'heads' : 'tails';
   }
 
-  getRandomInt(max:number) {
+  getRandomInt(max: number): number {
     return Math.floor(Math.random() * max);
   }
 
-  back(coin:string) {
-    let ownCoin = coin === 'coin' ? 'coin' : 'coin1';
-    if (ownCoin === 'coin') {
+  back(coin: string): void {
+    if (coin === 'coin') {
       this.coinOpened = false;
-    }
-    else if (ownCoin === 'coin1') {
+    } else {
       this.coinOpened1 = false;
     }
   }
 
-  backDice(dice:string) {
-    let ownDice = dice === 'dice' ? 'dice' : 'dice1';
-    if (ownDice === 'dice') {
+  backDice(dice: string): void {
+    if (dice === 'dice') {
       this.diceOpened = false;
-    }
-    else if (ownDice === 'dice1') {
+    } else {
       this.diceOpened1 = false;
     }
   }
 
-  diceRoll(rotate: boolean) {
-    let btn = rotate ? 'dice1' : 'dice';
-    this.diceOpened = btn === 'dice' ? true : false;
-    this.diceOpened1 = btn === 'dice1' ? true : false;
+  diceRoll(rotate: boolean): void {
+    const buttonId = rotate ? 'dice1' : 'dice';
+    this.diceOpened = buttonId === 'dice';
+    this.diceOpened1 = buttonId === 'dice1';
     const numbers = [1, 2, 3, 4, 5, 6];
     const animationDuration = 30;
     const animationIterations = 5;
-    const diceResult = document.getElementById(btn);
+    const diceResult = document.getElementById(buttonId);
 
     if (diceResult) {
       for (let i = 0; i < animationIterations * numbers.length; i++) {
@@ -141,11 +134,11 @@ export class PlayButtonsComponent  implements OnInit {
           diceResult.innerText = numbers[randomNumberIndex].toString();
         }, i * animationDuration);
       }
+
       setTimeout(() => {
         const randomIndex = Math.floor(Math.random() * numbers.length);
         diceResult.innerText = numbers[randomIndex].toString();
       }, animationIterations * numbers.length * animationDuration);
     }
   }
-
 }

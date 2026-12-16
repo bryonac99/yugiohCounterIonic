@@ -1,31 +1,33 @@
-<div [class]="rotate ? 'play-btn-reverse' : 'play-btn'" >
-
-  <div  [class]="rotate ? 'buttons-reverse' : 'buttons'" *ngIf="!calculatorOpened && !coinOpened && !coinOpened1 && !diceOpened && !diceOpened1">
+<div [class]="rotate ? 'play-btn-reverse' : 'play-btn'">
+  <div
+    [class]="rotate ? 'buttons-reverse' : 'buttons'"
+    *ngIf="!calculatorOpened && !coinOpened && !coinOpened1 && !diceOpened && !diceOpened1">
     <ion-row>
       <ion-col>
-        <ion-button shape="round" (click)="minusClick()">
+        <ion-button shape="round" (click)="minusClick()" aria-label="Subtract life points">
           <ion-icon name="remove-outline"></ion-icon>
         </ion-button>
       </ion-col>
       <ion-col>
-        <ion-button shape="round" (click)="halfPoints()">
-          <span style="font-size: large;">/</span>
+        <ion-button shape="round" (click)="halfPoints()" aria-label="Halve life points">
+          <span class="half-icon">½</span>
         </ion-button>
       </ion-col>
       <ion-col>
-        <ion-button shape="round" (click)="plusClick()">
+        <ion-button shape="round" (click)="plusClick()" aria-label="Add life points">
           <ion-icon name="add-outline"></ion-icon>
         </ion-button>
       </ion-col>
     </ion-row>
-    <ion-row style="margin-top:10px">
+
+    <ion-row class="utility-row">
       <ion-col>
-        <ion-button shape="round" (click)="coinToss(rotate)" style="margin-left:40%">
-          <ion-icon name="logo-euro"></ion-icon>
+        <ion-button shape="round" (click)="coinToss(rotate)" aria-label="Flip a coin">
+          <ion-icon name="disc-outline"></ion-icon>
         </ion-button>
       </ion-col>
       <ion-col>
-        <ion-button shape="round" (click)="diceRoll(rotate)" style="margin-right:40%">
+        <ion-button shape="round" (click)="diceRoll(rotate)" aria-label="Roll a die">
           <ion-icon name="dice-outline"></ion-icon>
         </ion-button>
       </ion-col>
@@ -41,7 +43,7 @@
     </ion-button>
   </div>
 
-  <div *ngIf="coinOpened" class="coin-container-reverse" >
+  <div *ngIf="coinOpened" class="coin-container-reverse">
     <ion-button id="coin" (click)="coinToss(rotate)" shape="round" color="primary" class="coin">
       <p>{{coin}}</p>
     </ion-button>
@@ -60,27 +62,26 @@
   </div>
 
   <div *ngIf="diceOpened" class="dice-container-reverse">
-    <ion-button (click)="diceRoll(rotate)"  color="primary" class="dice">
+    <ion-button (click)="diceRoll(rotate)" color="primary" class="dice">
       <p id="dice">0</p>
     </ion-button>
     <ion-button size="small" (click)="backDice('dice')" shape="round">
       <ion-icon name="return-up-back-outline"></ion-icon>
     </ion-button>
-  </div> 
+  </div>
 
-  <app-calculator 
+  <app-calculator
     *ngIf="calculatorOpened"
     [oldResult]="result"
     [rotate]="rotate"
     [operation]="operation"
     (onChangeResult)="resultChanged($event)"
-    (onBack)="calculatorClosed($event)">
+    (onBack)="calculatorClosed()">
   </app-calculator>
 
-  <div class="result" *ngIf="scoreVisible" style="display: flex;justify-content: center;margin-top:20px" [style.margin-bottom]="rotate ? '30px' : ''" [style.margin-top]="!rotate ? '30px' : ''">
-    <ion-item >
-      <ion-label style="font-size: 2em;">{{result}}</ion-label>
+  <div class="result" *ngIf="scoreVisible">
+    <ion-item class="life-total" lines="none">
+      <ion-label>{{result}}</ion-label>
     </ion-item>
   </div>
-
 </div>

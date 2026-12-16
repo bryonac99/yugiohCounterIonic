@@ -1,115 +1,123 @@
-.buttons {
-  text-align: center;
+:host {
+  display: block;
   width: 100%;
-  margin-top: 10%;
-  transform: rotate(180deg);
 }
 
-.buttons-reverse {
-  text-align: center;
+.play-btn,
+.play-btn-reverse {
+  display: flex;
   width: 100%;
-  margin-top: 0px;
-}
-
-ion-row {
-    justify-content: space-between;
-}
-
-.result{
-    display: flex;
-    align-items: center;
-    margin: "0 auto"
-}
-
-.play-btn {
-    display: flex;
-    flex-direction: column;
+  flex-direction: column;
+  align-items: center;
 }
 
 .play-btn-reverse {
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-ion-button {
-    width:10vh;
-    height: 6vh;
-}
-
-.coin {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  text-align: center;
-  align-items: center;
-  display: flex;
-  justify-content: center;
-}
-
-.dice {
-  width: 80px;
-  height: 80px;
-  text-align: center;
-  align-items: center;
-  display: flex;
-  justify-content: center;
-}
-
-.coin-container {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  align-items: center;
-  width: 100%;
-}
-.coin-container-reverse {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 8%;
   transform: rotate(180deg);
 }
 
-.dice-container {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  align-items: center;
+.buttons,
+.buttons-reverse {
   width: 100%;
+  margin-top: 0;
+  text-align: center;
 }
 
+ion-row {
+  justify-content: center;
+  gap: 4px;
+}
+
+ion-col {
+  display: flex;
+  justify-content: center;
+  padding: 3px;
+}
+
+.buttons ion-button,
+.buttons-reverse ion-button {
+  width: min(22vw, 76px);
+  min-width: 52px;
+  height: 44px;
+  margin: 0;
+}
+
+.half-icon {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.utility-row {
+  margin-top: 5px;
+}
+
+.result {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px auto 0;
+}
+
+.life-total {
+  min-width: 160px;
+  --background: transparent;
+  --inner-padding-start: 14px;
+  --inner-padding-end: 14px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --border-width: 1px;
+  --border-color: var(--ion-color-step-200);
+  border: 1px solid var(--ion-color-step-200, #dce1e9);
+  border-radius: 16px;
+}
+
+.life-total ion-label {
+  margin: 8px 0;
+  font-size: clamp(2rem, 7vw, 2.8rem) !important;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.coin,
+.dice {
+  display: flex;
+  width: 78px;
+  height: 78px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.coin-container,
+.coin-container-reverse,
+.dice-container,
 .dice-container-reverse {
   display: flex;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  align-items: center;
   width: 100%;
-  margin-top: 8%;
-  transform: rotate(180deg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-#dice {
-  font-size: 40px;
+.coin p,
+.dice p {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
+
+#dice,
 #dice1 {
   font-size: 40px;
 }
 
 @keyframes rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .rotate-animation {
-  animation: rotate 1s ease-in-out; 
+  animation: rotate 1s ease-in-out;
 }

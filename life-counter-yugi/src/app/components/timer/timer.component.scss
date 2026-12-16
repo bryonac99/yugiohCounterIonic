@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  width: min(100%, 260px);
+}
+
+.timer-card {
+  width: 100%;
+  margin: 0;
+  border-radius: 16px;
+  box-shadow: 0 5px 16px rgb(12 22 48 / 18%);
+}
+
+.timer-card ion-card-content {
+  padding: 7px 10px 8px;
+}
+
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.button-row ion-button {
+  width: 34px;
+  height: 28px;
+  margin: 0;
+  --padding-start: 4px;
+  --padding-end: 4px;
+}
+
+.button-row ion-icon {
+  font-size: 1.15rem;
+}
+
+.timer-display {
+  width: 100%;
+  padding: 2px 0 0;
+  color: var(--ion-color-primary-contrast);
+  font-size: clamp(1.25rem, 3.5vw, 1.55rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-align: center;
+}

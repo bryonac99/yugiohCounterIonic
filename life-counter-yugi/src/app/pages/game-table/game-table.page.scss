@@ -1,23 +1,129 @@
-.rotate {
-    display: flex;
-    flex-direction: column-reverse;
-  }
+:host {
+  display: block;
+  height: 100%;
+}
 
-.footer {
+.game-content {
+  --background: var(--ion-color-step-50, #f4f6fb);
+}
+
+.game-board {
+  box-sizing: border-box;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 12px calc(16px + var(--ion-safe-area-bottom));
+}
+
+.mode-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border: 1px solid var(--ion-color-step-150, #e0e4eb);
+  border-radius: 16px;
+  background: var(--ion-card-background, var(--ion-background-color));
+  color: var(--ion-text-color);
+  box-shadow: 0 3px 12px rgb(20 30 55 / 5%);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mode-control ion-toggle {
+  --track-background: var(--ion-color-medium-tint);
+  --track-background-checked: var(--ion-color-primary);
+  margin: 0;
+  transform: scale(0.9);
+}
+
+.player-zone,
+.single-player-section {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 8px;
+  min-height: 205px;
+  padding: 10px 12px;
+  border: 1px solid var(--ion-color-step-150, #e0e4eb);
+  border-radius: 20px;
+  background: var(--ion-card-background, var(--ion-background-color));
+  box-shadow: 0 5px 18px rgb(20 30 55 / 6%);
+}
+
+.player-zone app-play-buttons,
+.single-player-section app-play-buttons {
   width: 100%;
 }
-.left-footer {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  margin-left: 0.3rem;
-  margin-bottom: 0.3rem;
+
+.player-label {
+  align-self: flex-start;
+  color: var(--ion-color-medium-shade);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
-.right-footer {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  margin: 0.1rem;
+
+.opponent-timer {
+  width: min(100%, 260px);
+  transform: rotate(180deg);
+}
+
+.board-divider {
+  flex: 0 0 1px;
+  width: 100%;
+  background: var(--ion-color-step-200, #dce1e9);
+}
+
+.single-player-board {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 430px;
+}
+
+.single-player-section {
+  width: 100%;
+}
+
+.single-player-timer {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.game-actions {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.game-actions ion-button {
+  margin: 0;
+  font-size: 0.78rem;
+  --border-color: var(--ion-color-step-300);
+}
+
+@media (min-width: 700px) {
+  .game-board {
+    padding: 18px 22px 24px;
+  }
+
+  .player-zone,
+  .single-player-section {
+    min-height: 245px;
+  }
+
+  .single-player-board {
+    min-height: 510px;
+  }
 }

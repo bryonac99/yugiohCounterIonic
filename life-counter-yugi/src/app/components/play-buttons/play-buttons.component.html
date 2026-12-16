@@ -34,38 +34,34 @@
     </ion-row>
   </div>
 
-  <div *ngIf="coinOpened1" class="coin-container">
-    <ion-button id="coin1" (click)="coinToss(rotate)" shape="round" color="primary" class="coin">
-      <p>{{coin}}</p>
+  <div *ngIf="coinOpened1 || coinOpened" class="randomizer-panel" [class.randomizer-reverse]="coinOpened">
+    <ion-button
+      fill="clear"
+      class="randomizer-action"
+      (click)="coinToss(rotate)"
+      [disabled]="isCoinAnimating"
+      aria-label="Flip coin again">
+      <div class="coin-visual" [class.coin-flipping]="isCoinAnimating">
+        <span>{{ isCoinAnimating ? '✦' : coin }}</span>
+      </div>
     </ion-button>
-    <ion-button size="small" (click)="back('coin1')" shape="round">
+    <ion-button size="small" fill="clear" color="medium" (click)="back(coinOpened ? 'coin' : 'coin1')" shape="round" aria-label="Close coin">
       <ion-icon name="return-up-back-outline"></ion-icon>
     </ion-button>
   </div>
 
-  <div *ngIf="coinOpened" class="coin-container-reverse">
-    <ion-button id="coin" (click)="coinToss(rotate)" shape="round" color="primary" class="coin">
-      <p>{{coin}}</p>
+  <div *ngIf="diceOpened1 || diceOpened" class="randomizer-panel" [class.randomizer-reverse]="diceOpened">
+    <ion-button
+      fill="clear"
+      class="randomizer-action"
+      (click)="diceRoll(rotate)"
+      [disabled]="isDiceAnimating"
+      aria-label="Roll die again">
+      <div class="dice-visual" [class.dice-rolling]="isDiceAnimating">
+        <span>{{ diceValue }}</span>
+      </div>
     </ion-button>
-    <ion-button size="small" (click)="back('coin')" shape="round">
-      <ion-icon name="return-up-back-outline"></ion-icon>
-    </ion-button>
-  </div>
-
-  <div *ngIf="diceOpened1" class="dice-container">
-    <ion-button (click)="diceRoll(rotate)" color="primary" class="dice">
-      <p id="dice1">0</p>
-    </ion-button>
-    <ion-button size="small" (click)="backDice('dice1')" shape="round">
-      <ion-icon name="return-up-back-outline"></ion-icon>
-    </ion-button>
-  </div>
-
-  <div *ngIf="diceOpened" class="dice-container-reverse">
-    <ion-button (click)="diceRoll(rotate)" color="primary" class="dice">
-      <p id="dice">0</p>
-    </ion-button>
-    <ion-button size="small" (click)="backDice('dice')" shape="round">
+    <ion-button size="small" fill="clear" color="medium" (click)="backDice(diceOpened ? 'dice' : 'dice1')" shape="round" aria-label="Close die">
       <ion-icon name="return-up-back-outline"></ion-icon>
     </ion-button>
   </div>

@@ -79,45 +79,100 @@ ion-col {
   text-align: center;
 }
 
-.coin,
-.dice {
-  display: flex;
-  width: 78px;
-  height: 78px;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.coin-container,
-.coin-container-reverse,
-.dice-container,
-.dice-container-reverse {
+.randomizer-panel {
   display: flex;
   width: 100%;
+  min-height: 112px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
+}
+
+.randomizer-reverse {
+  transform: rotate(180deg);
+}
+
+.randomizer-action {
+  width: 94px;
+  height: 94px;
+  margin: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.coin-visual {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 4px solid #e7bd55;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff4bd 0, #edca68 42%, #b98222 100%);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 248 210 / 75%),
+    inset 0 -5px 8px rgb(99 58 8 / 25%),
+    0 5px 12px rgb(15 25 45 / 22%);
+  color: #69430e;
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+}
+
+.coin-visual span {
+  max-width: 64px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
   text-align: center;
 }
 
-.coin p,
-.dice p {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+.coin-flipping {
+  animation: coin-flip 1.2s cubic-bezier(0.18, 0.75, 0.25, 1) both;
 }
 
-#dice,
-#dice1 {
-  font-size: 40px;
+@keyframes coin-flip {
+  0% { transform: perspective(500px) rotateY(0) rotateZ(0) scale(1); }
+  35% { transform: perspective(500px) rotateY(720deg) rotateZ(18deg) scale(1.12); }
+  70% { transform: perspective(500px) rotateY(1440deg) rotateZ(-12deg) scale(1.08); }
+  100% { transform: perspective(500px) rotateY(2160deg) rotateZ(0) scale(1); }
 }
 
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.dice-visual {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 1px solid #d5dbe5;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffffff, #e8edf5);
+  box-shadow:
+    inset 0 -5px 0 rgb(25 40 65 / 8%),
+    0 6px 14px rgb(15 25 45 / 20%);
+  color: #25324a;
+  transform-style: preserve-3d;
 }
 
-.rotate-animation {
-  animation: rotate 1s ease-in-out;
+.dice-visual span {
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-rolling {
+  animation: dice-roll 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes dice-roll {
+  0% { transform: perspective(450px) rotateX(0) rotateY(0) rotateZ(0) scale(0.85); }
+  25% { transform: perspective(450px) rotateX(160deg) rotateY(130deg) rotateZ(22deg) scale(1.08); }
+  50% { transform: perspective(450px) rotateX(330deg) rotateY(270deg) rotateZ(-18deg) scale(1.12); }
+  75% { transform: perspective(450px) rotateX(500deg) rotateY(410deg) rotateZ(12deg) scale(1.05); }
+  100% { transform: perspective(450px) rotateX(720deg) rotateY(560deg) rotateZ(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-flipping,
+  .dice-rolling {
+    animation-duration: 0.01ms;
+  }
 }

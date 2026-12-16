@@ -16,6 +16,14 @@ export class GameTablePage implements OnInit {
     this.isTwoPlayerMode = this.gameSessionService.currentState.isTwoPlayerMode;
   }
 
+  onPlayerModeChange(event: Event): void {
+    const checked = (event as CustomEvent<{ checked?: unknown }>).detail?.checked;
+
+    if (typeof checked === 'boolean') {
+      this.setPlayerMode(checked);
+    }
+  }
+
   setPlayerMode(isTwoPlayerMode: boolean): void {
     this.isTwoPlayerMode = isTwoPlayerMode;
     this.gameSessionService.setTwoPlayerMode(isTwoPlayerMode);

@@ -11,6 +11,9 @@ export class TimerComponent implements OnDestroy {
   minutes = 50;
   seconds = 0;
   isRunning = false;
+  settingsOpen = false;
+  configuredMinutes = 50;
+  settingsError = '';
   private readonly timerSubscription: Subscription;
 
   constructor(private readonly timerService: TimerService) {
@@ -34,7 +37,19 @@ export class TimerComponent implements OnDestroy {
   }
 
   openSettings(): void {
-    console.log('Timer settings will be available soon.');
+    this.configuredMinutes = this.timerService.currentState.durationSeconds / 60;
+    this.settingsError = '';
+    this.settingsOpen = true;
+  }
+
+  saveSettings(): void {
+    if (!this.timerService.setDurationMinutes(Number(this.configuredMinutes))) {
+      this.settingsError = 'Enter a whole number between 1 and 120.';
+      return;
+    }
+
+    this.settingsOpen = false;
+    this.settingsError = '';
   }
 
   ngOnDestroy(): void {

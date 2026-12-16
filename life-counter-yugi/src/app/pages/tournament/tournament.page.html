@@ -1,0 +1,76 @@
+<ion-header [translucent]="true">
+  <app-header-toolbar [title]="'Tournament'"></app-header-toolbar>
+</ion-header>
+
+<ion-content class="tournament-content">
+  <main class="tournament-container">
+    <section class="tournament-intro">
+      <div class="tournament-icon">
+        <ion-icon name="trophy-outline"></ion-icon>
+      </div>
+      <div>
+        <h1>Tournament</h1>
+        <p>Keep track of up to 6 match results in your tournament.</p>
+      </div>
+    </section>
+
+    <ion-button expand="block" shape="round" (click)="newTournament()">
+      <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+      New tournament
+    </ion-button>
+
+    <section *ngIf="!tournament.isActive" class="empty-state">
+      <ion-icon name="podium-outline"></ion-icon>
+      <h2>No tournament started</h2>
+      <p>Start a new tournament to record the result of each match.</p>
+    </section>
+
+    <section *ngIf="tournament.isActive" class="matches-section">
+      <div class="section-heading">
+        <div>
+          <h2>Match results</h2>
+          <p>{{ completedMatches }} of 6 results recorded</p>
+        </div>
+        <ion-badge color="primary">{{ tournament.matches.length }}/6</ion-badge>
+      </div>
+
+      <ion-card class="match-card" *ngFor="let match of tournament.matches">
+        <ion-card-content>
+          <div class="match-number">
+            <span>Match {{ match.id }}</span>
+            <ion-badge [color]="match.result ? 'success' : 'medium'">
+              {{ match.result ? 'Recorded' : 'Pending' }}
+            </ion-badge>
+          </div>
+          <ion-item lines="none" class="result-select">
+            <ion-label>Result</ion-label>
+            <ion-select
+              interface="popover"
+              placeholder="Select result"
+              [value]="match.result"
+              (ionChange)="updateResult(match.id, $event.detail.value)">
+              <ion-select-option value="2-1">2-1</ion-select-option>
+              <ion-select-option value="2-0">2-0</ion-select-option>
+              <ion-select-option value="0-2">0-2</ion-select-option>
+              <ion-select-option value="1-2">1-2</ion-select-option>
+              <ion-select-option value="1-1">1-1</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        shape="round"
+        [disabled]="tournament.matches.length >= 6"
+        (click)="addMatch()">
+        <ion-icon slot="start" name="add-outline"></ion-icon>
+        Add match
+      </ion-button>
+      <p class="limit-note" *ngIf="tournament.matches.length >= 6">
+        You have reached the maximum of 6 matches.
+      </p>
+    </section>
+  </main>
+</ion-content>

@@ -1,4 +1,3 @@
-import { GameTablePageModule } from './pages/game-table/game-table.module';
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
@@ -15,7 +14,10 @@ const routes: Routes = [
   {
     path: 'game-table',
     loadChildren: () => import('./pages/game-table/game-table.module').then( m => m.GameTablePageModule)
-
+  },
+  {
+    path: 'tournament',
+    loadChildren: () => import('./pages/tournament/tournament.module').then( m => m.TournamentPageModule)
   }
 ];
 

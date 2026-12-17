@@ -1,46 +1,94 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .calculator,
-.calculator-reverse {
+.calculator-rotated {
+  box-sizing: border-box;
   display: flex;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
 
-.calculator-reverse {
-  flex-direction: column-reverse;
+.calculator-rotated {
+  // The parent play-buttons panel is rotated for the opposite player.
+  // Counter-rotate the complete calculator so its display and keys stay readable.
+  transform: rotate(180deg);
+  transform-origin: center;
 }
 
-.buttons,
-.buttons-reverse {
+.calculator-display-wrap {
+  display: flex;
+  box-sizing: border-box;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.calculator-display {
+  box-sizing: border-box;
+  width: min(100%, 360px);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  --inner-padding-start: 10px;
+  --inner-padding-end: 10px;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.calculator-display ion-label {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 6vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.calculator-buttons {
+  box-sizing: border-box;
   display: flex;
   width: min(100%, 360px);
+  min-width: 0;
+  max-width: 100%;
   flex-direction: column;
   padding: 2px 6px;
 }
 
-.buttons-reverse {
-  transform: rotate(180deg);
-}
-
-.buttons ion-row,
-.buttons-reverse ion-row {
+.calculator-buttons ion-row {
+  width: 100%;
   justify-content: center;
+  margin: 0;
 }
 
-.buttons ion-col,
-.buttons-reverse ion-col {
+.calculator-buttons ion-col {
   display: flex;
+  min-width: 0;
   padding: 4px;
 }
 
-.buttons ion-button,
-.buttons-reverse ion-button {
+.calculator-buttons ion-button {
   width: 100%;
+  min-width: 0;
   height: 50px;
   min-height: 50px;
   margin: 0;
   --min-height: 50px;
+  --padding-start: 4px;
+  --padding-end: 4px;
   --padding-top: 6px;
   --padding-bottom: 6px;
   --border-radius: 14px;
@@ -49,13 +97,11 @@
 }
 
 @media (min-width: 700px) {
-  .buttons,
-  .buttons-reverse {
+  .calculator-buttons {
     width: min(100%, 390px);
   }
 
-  .buttons ion-button,
-  .buttons-reverse ion-button {
+  .calculator-buttons ion-button {
     height: 52px;
     min-height: 52px;
     --min-height: 52px;

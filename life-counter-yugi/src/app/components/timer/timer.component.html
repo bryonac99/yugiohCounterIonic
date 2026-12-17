@@ -1,4 +1,4 @@
-<ion-card class="timer-card" color="primary">
+<ion-card class="timer-card" [class.timer-card-rotated]="rotate" color="primary">
   <ion-card-content>
     <div class="timer-container">
       <div class="button-row">
@@ -25,35 +25,3 @@
     </div>
   </ion-card-content>
 </ion-card>
-
-<ion-modal [isOpen]="settingsOpen" (didDismiss)="settingsOpen = false">
-  <ng-template>
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>Timer settings</ion-title>
-        <ion-buttons slot="end">
-          <ion-button (click)="settingsOpen = false">Close</ion-button>
-        </ion-buttons>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content class="ion-padding">
-      <ion-item>
-        <ion-label position="stacked">Duration (minutes)</ion-label>
-        <ion-input
-          type="number"
-          min="1"
-          max="120"
-          step="1"
-          inputmode="numeric"
-          [(ngModel)]="configuredMinutes">
-        </ion-input>
-      </ion-item>
-      <ion-note color="medium">Choose a duration between 1 and 120 minutes. Saving will reset the timer.</ion-note>
-      <ion-text color="danger" *ngIf="settingsError">
-        <p>{{ settingsError }}</p>
-      </ion-text>
-      <ion-button expand="block" class="ion-margin-top" (click)="saveSettings()">Save duration</ion-button>
-    </ion-content>
-  </ng-template>
-</ion-modal>

@@ -69,7 +69,6 @@
   <app-calculator
     *ngIf="calculatorOpened"
     [oldResult]="result"
-    [rotate]="rotate"
     [operation]="operation"
     (onChangeResult)="resultChanged($event)"
     (onBack)="calculatorClosed()">

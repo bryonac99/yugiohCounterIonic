@@ -6,8 +6,7 @@
   max-width: 100%;
 }
 
-.calculator,
-.calculator-rotated {
+.calculator {
   box-sizing: border-box;
   display: flex;
   width: 100%;
@@ -15,14 +14,7 @@
   max-width: 100%;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-}
-
-.calculator-rotated {
-  // The parent play-buttons panel is rotated for the opposite player.
-  // Counter-rotate the complete calculator so its display and keys stay readable.
-  transform: rotate(180deg);
-  transform-origin: center;
+  gap: 4px;
 }
 
 .calculator-display-wrap {
@@ -36,12 +28,12 @@
 
 .calculator-display {
   box-sizing: border-box;
-  width: min(100%, 360px);
+  width: min(100%, 340px);
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  --inner-padding-start: 10px;
-  --inner-padding-end: 10px;
+  --inner-padding-start: 8px;
+  --inner-padding-end: 8px;
   --padding-start: 0;
   --padding-end: 0;
 }
@@ -51,59 +43,57 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
-  font-size: clamp(1rem, 6vw, 2rem);
+  margin: 7px 0;
+  overflow: hidden;
+  font-size: clamp(0.9rem, 5vw, 1.65rem);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
   text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .calculator-buttons {
   box-sizing: border-box;
   display: flex;
-  width: min(100%, 360px);
+  width: min(100%, 340px);
   min-width: 0;
   max-width: 100%;
   flex-direction: column;
-  padding: 2px 6px;
+  padding: 0 4px;
 }
 
 .calculator-buttons ion-row {
+  display: flex;
+  flex-wrap: nowrap;
   width: 100%;
-  justify-content: center;
   margin: 0;
+  justify-content: center;
 }
 
 .calculator-buttons ion-col {
+  box-sizing: border-box;
   display: flex;
+  flex: 1 1 0;
+  width: 33.333%;
+  max-width: 33.333%;
   min-width: 0;
-  padding: 4px;
+  padding: 2px;
 }
 
 .calculator-buttons ion-button {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  height: 50px;
-  min-height: 50px;
+  height: 44px;
+  min-height: 44px;
   margin: 0;
-  --min-height: 50px;
-  --padding-start: 4px;
-  --padding-end: 4px;
-  --padding-top: 6px;
-  --padding-bottom: 6px;
-  --border-radius: 14px;
-  font-size: 1.08rem;
+  --min-height: 44px;
+  --padding-start: 2px;
+  --padding-end: 2px;
+  --padding-top: 4px;
+  --padding-bottom: 4px;
+  --border-radius: 12px;
+  font-size: 1rem;
   font-weight: 650;
-}
-
-@media (min-width: 700px) {
-  .calculator-buttons {
-    width: min(100%, 390px);
-  }
-
-  .calculator-buttons ion-button {
-    height: 52px;
-    min-height: 52px;
-    --min-height: 52px;
-  }
 }

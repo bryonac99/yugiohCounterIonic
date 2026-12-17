@@ -5,6 +5,7 @@
 
 .game-content {
   --background: var(--ion-color-step-50, #f4f6fb);
+  --padding-bottom: 84px;
 }
 
 .game-board {
@@ -73,7 +74,6 @@
 
 .opponent-timer {
   width: min(100%, 260px);
-  transform: rotate(180deg);
 }
 
 .board-divider {
@@ -100,17 +100,31 @@
   padding: 2px 0;
 }
 
+.game-actions-footer {
+  box-shadow: 0 -4px 14px rgb(20 30 55 / 8%);
+}
+
+.game-actions-footer ion-toolbar {
+  --background: var(--ion-background-color);
+  --border-width: 1px 0 0;
+  --border-color: var(--ion-color-step-150, #e0e4eb);
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 6px;
+  --padding-bottom: calc(6px + var(--ion-safe-area-bottom));
+}
+
 .game-actions {
   display: flex;
-  flex: 0 0 auto;
   justify-content: center;
-  padding-top: 2px;
+  width: 100%;
 }
 
 .game-actions ion-button {
+  width: min(100%, 520px);
   margin: 0;
-  font-size: 0.78rem;
-  --border-color: var(--ion-color-step-300);
+  font-size: 0.88rem;
+  --border-width: 1px;
 }
 
 @media (min-width: 700px) {

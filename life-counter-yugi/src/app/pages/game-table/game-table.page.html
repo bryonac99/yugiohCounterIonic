@@ -55,7 +55,8 @@
           <div class="player-label">PLAYER 2</div>
           <app-play-buttons
             [playerId]="2"
-            [defaultScore]="defaultScore">
+            [defaultScore]="defaultScore"
+            [rotate]="true">
           </app-play-buttons>
         </div>
       </section>
@@ -66,9 +67,16 @@
     </ng-template>
 
     <div class="game-actions">
-      <ion-button color="medium" fill="outline" shape="round" (click)="resetScore()">
+      <ion-button
+        class="global-reset-button"
+        color="medium"
+        fill="outline"
+        shape="round"
+        size="large"
+        (click)="resetScore()"
+        aria-label="Reset both players' Life Points">
         <ion-icon slot="start" name="refresh-outline"></ion-icon>
-        Reset life points
+        Reset all Life Points
       </ion-button>
     </div>
   </main>

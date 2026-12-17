@@ -1,4 +1,5 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy } from '@angular/core';
+import { AlertController } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { TimerService } from '../../services/timer.service';
 
@@ -8,15 +9,17 @@ import { TimerService } from '../../services/timer.service';
   styleUrls: ['./timer.component.scss'],
 })
 export class TimerComponent implements OnDestroy {
+  @Input() rotate = false;
+
   minutes = 50;
   seconds = 0;
   isRunning = false;
-  settingsOpen = false;
-  configuredMinutes = 50;
-  settingsError = '';
   private readonly timerSubscription: Subscription;
 
-  constructor(private readonly timerService: TimerService) {
+  constructor(
+    private readonly timerService: TimerService,
+    private readonly alertController: AlertController,
+  ) {
     this.timerSubscription = this.timerService.state$.subscribe((state) => {
       this.minutes = Math.floor(state.remainingSeconds / 60);
       this.seconds = state.remainingSeconds % 60;
@@ -36,20 +39,43 @@ export class TimerComponent implements OnDestroy {
     this.timerService.reset();
   }
 
-  openSettings(): void {
-    this.configuredMinutes = this.timerService.currentState.durationSeconds / 60;
-    this.settingsError = '';
-    this.settingsOpen = true;
-  }
+  async openSettings(): Promise<void> {
+    const alert = await this.alertController.create({
+      header: 'Timer settings',
+      message: 'Enter a whole number between 1 and 120 minutes.',
+      inputs: [
+        {
+          name: 'duration',
+          type: 'number',
+          value: this.timerService.currentState.durationSeconds / 60,
+          min: 1,
+          max: 120,
+          attributes: {
+            inputmode: 'numeric',
+            min: '1',
+            max: '120',
+            step: '1',
+          },
+        },
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+        },
+        {
+          text: 'Save',
+          role: 'confirm',
+          handler: (data) => {
+            const durationMinutes = Number(data?.duration);
+            // Returning false keeps the prompt open when the value is invalid.
+            return this.timerService.setDurationMinutes(durationMinutes);
+          },
+        },
+      ],
+    });
 
-  saveSettings(): void {
-    if (!this.timerService.setDurationMinutes(Number(this.configuredMinutes))) {
-      this.settingsError = 'Enter a whole number between 1 and 120.';
-      return;
-    }
-
-    this.settingsOpen = false;
-    this.settingsError = '';
+    await alert.present();
   }
 
   ngOnDestroy(): void {

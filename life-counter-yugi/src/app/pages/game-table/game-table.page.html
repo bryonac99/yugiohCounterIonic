@@ -18,7 +18,7 @@
       <section class="player-zone opponent-zone">
         <div class="player-label">PLAYER 2</div>
         <div class="opponent-timer">
-          <app-timer></app-timer>
+          <app-timer [rotate]="true"></app-timer>
         </div>
         <app-play-buttons
           [playerId]="2"
@@ -65,19 +65,24 @@
         <app-timer></app-timer>
       </div>
     </ng-template>
+  </main>
+</ion-content>
 
+<ion-footer class="game-actions-footer">
+  <ion-toolbar>
     <div class="game-actions">
       <ion-button
         class="global-reset-button"
-        color="medium"
+        color="danger"
         fill="outline"
         shape="round"
         size="large"
+        expand="block"
         (click)="resetScore()"
         aria-label="Reset both players' Life Points">
         <ion-icon slot="start" name="refresh-outline"></ion-icon>
         Reset all Life Points
       </ion-button>
     </div>
-  </main>
-</ion-content>
+  </ion-toolbar>
+</ion-footer>

@@ -10,6 +10,11 @@
   box-shadow: 0 5px 16px rgb(12 22 48 / 18%);
 }
 
+.timer-card-rotated {
+  // Rotate only the visible timer card; settings overlays remain at the app root.
+  transform: rotate(180deg);
+}
+
 .timer-card ion-card-content {
   padding: 7px 10px 8px;
 }
